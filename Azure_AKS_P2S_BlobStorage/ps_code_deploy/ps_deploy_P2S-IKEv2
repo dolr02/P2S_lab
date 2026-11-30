@@ -1,0 +1,1 @@
+Set-Location "$HOME/P2S_lab" && git fetch --all && git pull --ff-only origin main && ./Azure_AKS_P2S_BlobStorage/ps_code_deploy/deploy_P2S-IKEv2.ps1 -Deploy
