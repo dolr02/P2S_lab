@@ -1,7 +1,7 @@
 param([switch]$Deploy)
 
 $ErrorActionPreference = 'Stop'
-$template = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../bicep/vpn-gateway.bicep')).Path
+$template = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../../VPN_GTW/bicep/GTW.bicep')).Path
 $deploymentArgs = @(
     '--resource-group', 'rg-p2s-lab'
     '--name', 'p2s-aks-vpn-gateway'
