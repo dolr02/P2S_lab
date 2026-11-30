@@ -1,5 +1,1 @@
-Set-Location ~/P2S_lab
-git pull --ff-only
-if ($LASTEXITCODE -eq 0) {
-    ./Azure_AKS_P2S_BlobStorage/ps_code_deploy/deploy_VNets.ps1 -Deploy
-}
+git switch main; if ($LASTEXITCODE -eq 0) { git pull --ff-only origin main }; if ($LASTEXITCODE -eq 0) { ./Azure_AKS_P2S_BlobStorage/ps_code_deploy/deploy_VNets.ps1 -Deploy }

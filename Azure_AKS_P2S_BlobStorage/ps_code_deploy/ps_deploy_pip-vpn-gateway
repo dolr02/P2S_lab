@@ -1,0 +1,1 @@
+az network public-ip create --resource-group rg-p2s-lab --location eastus --name pip-vpn-gateway --sku Standard --allocation-method Static --zone 1 2 3 --query "publicIp.{Name:name,State:provisioningState}" -o table
