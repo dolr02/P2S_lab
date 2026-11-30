@@ -1,1 +1,1 @@
-Set-Location -LiteralPath "$HOME/P2S_lab" && git pull --ff-only origin main && ./Azure_AKS_P2S_BlobStorage/ps_code_deploy/deploy_VPN-Gateway.ps1
+Set-Location "$HOME/P2S_lab" && git fetch --all && git pull --ff-only origin main && ./Azure_AKS_P2S_BlobStorage/ps_code_deploy/deploy_VPN-Gateway.ps1 -Deploy
