@@ -1,0 +1,1 @@
+az deployment group create -g rg-p2s-lab --name p2s-aks-storage --template-file ./Service_endpoint/bicep/main_storage.bicep --parameters storageAccountName=stp2slabaks01 --query properties.provisioningState -o tsv

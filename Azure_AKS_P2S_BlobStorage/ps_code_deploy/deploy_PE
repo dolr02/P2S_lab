@@ -1,0 +1,1 @@
+az deployment group create -g rg-p2s-lab --name p2s-aks-blob-pe --template-file ./Private_endpoint/bicep/PE.bicep --parameters saName=stp2slabaks01 vnetName=vnet-tst-eus-01 subnetName=snet-tst-eus-01 --query properties.provisioningState -o tsv
