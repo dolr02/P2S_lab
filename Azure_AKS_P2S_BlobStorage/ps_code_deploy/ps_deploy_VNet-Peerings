@@ -1,0 +1,1 @@
+git fetch --all && git pull --ff-only origin main && ./Azure_AKS_P2S_BlobStorage/ps_code_deploy/deploy_VNet-Peering.ps1 -Deploy
