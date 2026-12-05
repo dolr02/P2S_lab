@@ -1,0 +1,1 @@
+az network private-dns zone create -g rg-p2s-lab -n privatelink.blob.core.windows.net --query '{Zona:name,Stav:provisioningState}' -o table

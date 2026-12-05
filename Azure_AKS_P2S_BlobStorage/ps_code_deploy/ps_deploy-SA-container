@@ -1,0 +1,1 @@
+az deployment group create -g rg-p2s-lab --name p2s-aks-appdata --template-file ./Service_endpoint/bicep/container.bicep --parameters saName=stp2slabaks01 containerName=appdata --query properties.provisioningState -o tsv
