@@ -4,6 +4,7 @@ from azure.storage.blob import BlobClient
 from flask import Flask, Response
 
 app = Flask(__name__)
+
 blob = BlobClient(
     account_url="https://stp2slabaks01.blob.core.windows.net",
     container_name="appdata",
@@ -18,11 +19,24 @@ blob = BlobClient(
 @app.get("/")
 def index():
     try:
-        content = blob.download_blob().readall().decode("utf-8")
+        download = blob.download_blob()
+        content = download.readall().decode("utf-8")
     except (AzureError, UnicodeError):
         app.logger.exception("Failed to read appdata/hello.txt")
-        return Response("Blob Storage unavailable\n", status=503, mimetype="text/plain")
-    return Response(f"blob-app v1\n\n{content}", mimetype="text/plain")
+        return Response(
+            "Blob Storage unavailable\n",
+            status=503,
+            mimetype="text/plain",
+        )
+
+    modified = download.properties.last_modified.isoformat()
+    return Response(
+        f"blob-app v2\n"
+        f"Soubor: {blob.blob_name}\n"
+        f"Posledni zmena: {modified}\n\n"
+        f"{content}",
+        mimetype="text/plain",
+    )
 
 
 @app.get("/healthz")
