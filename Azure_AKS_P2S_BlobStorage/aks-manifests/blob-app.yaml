@@ -1,4 +1,4 @@
-apiVersion: apps/v2
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: blob-app
@@ -17,7 +17,7 @@ spec:
       serviceAccountName: blob-reader
       containers:
         - name: blob-app
-          image: acrp2slabaks01.azurecr.io/blob-app:v1
+          image: acrp2slabaks01.azurecr.io/blob-app:v2
           ports:
             - containerPort: 8080
           readinessProbe:
